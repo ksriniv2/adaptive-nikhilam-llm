@@ -34,3 +34,9 @@ bash hardware/scripts/setup_eda.sh
 .eda-venv/bin/python hardware/scripts/run_gate_level_power_sim.py
 .eda-venv/bin/python hardware/scripts/run_tile16_yosys_experiment.py
 ```
+
+## License
+
+- **Code, RTL, formal proofs, synthesis scripts, and benchmarks:** [MIT License](LICENSE) (`Copyright (c) 2026 Karthik Srinivasan`).
+- **Manuscript (`paper/`):** Licensed under CC BY 4.0 unless transferred for peer-reviewed publication.
+- **Third-Party PDK Note:** ASAP7 7.5T RVT Liberty `.lib` files are excluded from this repository and fetched locally by `hardware/scripts/setup_eda.sh` under the upstream OpenROAD/ASAP7 BSD-3-Clause license.
