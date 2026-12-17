@@ -1,0 +1,663 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv
+hierarchy -top vec16_bcast_baseline
+proc; opt; memory; opt; fsm; opt; techmap; opt
+dfflibmap -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+abc -D 1000 -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib -script "+strash;ifraig;scorr;dc2;dretime;strash;&get -n;&dch -f;&nf {D};&put;stime"
+clean; opt_clean -purge
+stat -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+write_verilog -noattr /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/synth/tiles/vec16_bcast_baseline_asap7_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv' to AST representation.
+Generating RTLIL representation for module `\vec16_bcast_baseline'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \vec16_bcast_baseline
+
+2.2. Analyzing design hierarchy..
+Top module:  \vec16_bcast_baseline
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121 in module vec16_bcast_baseline.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 82 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+     1/5: $0\valid_out[0:0]
+     2/5: $0\vld_r[0:0]
+     3/5: $0\x_r[3:0]
+     4/5: $0\w_r[63:0]
+     5/5: $0\acc_out[255:0]
+Creating decoders for process `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:16$proc$5'.
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\vec16_bcast_baseline.\next_acc' from process `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:16$proc$5'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\vec16_bcast_baseline.\acc_out' using process `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+  created $adff cell `$procdff$133' with positive edge clock and positive level reset.
+Creating register for signal `\vec16_bcast_baseline.\valid_out' using process `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+  created $adff cell `$procdff$138' with positive edge clock and positive level reset.
+Creating register for signal `\vec16_bcast_baseline.\w_r' using process `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+  created $adff cell `$procdff$143' with positive edge clock and positive level reset.
+Creating register for signal `\vec16_bcast_baseline.\x_r' using process `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+  created $adff cell `$procdff$148' with positive edge clock and positive level reset.
+Creating register for signal `\vec16_bcast_baseline.\vld_r' using process `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+  created $adff cell `$procdff$153' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+Removing empty process `vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:31$proc$121'.
+Removing empty process `vec16_bcast_baseline.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:16$proc$5'.
+Cleaned up 1 empty switch.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+<suppressed ~10 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 62 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Computing hashes of 58 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vec16_bcast_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vec16_bcast_baseline.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 58 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$133 ($adff) from module vec16_bcast_baseline (D = \next_acc, Q = \acc_out).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+Removed 3 unused cells and 168 unused wires.
+<suppressed ~4 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vec16_bcast_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vec16_bcast_baseline.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 55 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+4.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 55 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vec16_bcast_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vec16_bcast_baseline.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 55 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing FSM pass (extract and optimize FSM).
+
+7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+
+7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 55 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vec16_bcast_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vec16_bcast_baseline.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 55 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing TECHMAP pass (map to technology primitives).
+
+9.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+9.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Running "alumacc" on wrapper $extern:wrap:$mul:Y_WIDTH=8:B_WIDTH=4:A_WIDTH=4:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:Y_WIDTH=8:B_WIDTH=4:A_WIDTH=4:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:Y_WIDTH=8:B_WIDTH=4:A_WIDTH=4:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=16:B_WIDTH=16:A_WIDTH=16:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=16:B_WIDTH=16:A_WIDTH=16:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=16:B_WIDTH=16:A_WIDTH=16:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$73_Y \w_r [2:0] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$76_Y \w_r [6:4] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$79_Y \w_r [10:8] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$82_Y \w_r [14:12] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$85_Y \w_r [18:16] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$88_Y \w_r [22:20] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$91_Y \w_r [26:24] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$94_Y \w_r [30:28] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$97_Y \w_r [34:32] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$100_Y \w_r [38:36] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$103_Y \w_r [42:40] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$106_Y \w_r [46:44] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$109_Y \w_r [50:48] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$112_Y \w_r [54:52] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$115_Y \w_r [58:56] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+  add { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:23$not$118_Y \w_r [62:60] } * { $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/tiles/vec16_bcast_baseline.sv:18$not$72_Y \x_r [2:0] } (4x4 bits, signed)
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2689 debug messages>
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+<suppressed ~3041 debug messages>
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 4407 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Computing hashes of 4119 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Computing hashes of 4023 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Computing hashes of 3959 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Computing hashes of 3927 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Computing hashes of 3895 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Computing hashes of 3863 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Computing hashes of 3847 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+<suppressed ~1680 debug messages>
+Removed a total of 560 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vec16_bcast_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vec16_bcast_baseline.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 3847 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+Removed 544 unused cells and 2258 unused wires.
+<suppressed ~545 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vec16_bcast_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vec16_bcast_baseline.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vec16_bcast_baseline'.
+Computing hashes of 3303 cells of `\vec16_bcast_baseline'.
+Finding duplicate cells in `\vec16_bcast_baseline'.
+Removed a total of 0 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vec16_bcast_baseline.
+
+10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+11. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell DFFLQNx1_ASAP7_75t_R (inv, pins=3, area=0.29) is a direct match for cell type $_DFF_N_.
+  cell DFFHQNx1_ASAP7_75t_R (inv, pins=3, area=0.29) is a direct match for cell type $_DFF_P_.
+  cell DFFASRHQNx1_ASAP7_75t_R (inv, pins=5, area=0.38) is a direct match for cell type $_DFFSR_PNN_.
+  cell DLLx1_ASAP7_75t_R (noninv, pins=3, area=0.22) is a direct match for cell type $_DLATCH_N_.
+  cell DHLx1_ASAP7_75t_R (noninv, pins=3, area=0.22) is a direct match for cell type $_DLATCH_P_.
+  final dff/dlatch cell mappings:
+    \DFFLQNx1_ASAP7_75t_R _DFF_N_ (.CLK( C), .D( D), .QN(~Q));
+    \DFFHQNx1_ASAP7_75t_R _DFF_P_ (.CLK( C), .D( D), .QN(~Q));
+    unmapped dff/dlatch cell: $_DFF_NN0_
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    unmapped dff/dlatch cell: $_DFF_PN0_
+    unmapped dff/dlatch cell: $_DFF_PN1_
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    unmapped dff/dlatch cell: $_DFFE_PP_
+    unmapped dff/dlatch cell: $_DFFSR_NNN_
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \DFFASRHQNx1_ASAP7_75t_R _DFFSR_PNN_ (.CLK( C), .D( D), .QN(~Q), .RESETN( R), .SETN( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \DLLx1_ASAP7_75t_R _DLATCH_N_ (.CLK( E), .D( D), .Q( Q));
+    \DHLx1_ASAP7_75t_R _DLATCH_P_ (.CLK( E), .D( D), .Q( Q));
+    unmapped dff/dlatch cell: $_DLATCH_NN0_
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    unmapped dff/dlatch cell: $_DLATCH_PN0_
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+11.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~8 debug messages>
+Mapping DFF/DLATCH cells in module `\vec16_bcast_baseline':
+  mapped 326 $_DFFSR_PNN_ cells to \DFFASRHQNx1_ASAP7_75t_R cells.
+
+12. Executing ABC pass (technology mapping using ABC).
+
+12.1. Summary of detected clock domains:
+  3885 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+12.2. Extracting gate netlist of module `\vec16_bcast_baseline' to `<abc-temp-dir>/input.blif'..
+======== ABC command line "source /tmp/yosys-liberty-scl-cache/yosys_merged_scl_convert_49850333_0.script"
+Parsing finished successfully.  Parsing time =     0.01 sec
+Library "asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120" from "/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib" has 56 cells (0 skipped: 0 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.02 sec
+Memory =    3.35 MB. Time =     0.02 sec
+Warnings: genlib library reader cannot detect the buffer gate.
+Some parts of the supergate-based technology mapper may not work correctly.
+Warnings: genlib library reader cannot detect the invertor gate.
+Some parts of the supergate-based technology mapper may not work correctly.
+Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+Parsing finished successfully.  Parsing time =     0.00 sec
+Library "asap7sc7p5t_INVBUF_RVT_TT_nldm_211120" from "/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib" has 37 cells (0 skipped: 0 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.00 sec
+Memory =    0.44 MB. Time =     0.00 sec
+Updated library "asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120" with additional 37 cells from library "asap7sc7p5t_INVBUF_RVT_TT_nldm_211120".
+Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+Parsing finished successfully.  Parsing time =     0.07 sec
+Library "asap7sc7p5t_AO_RVT_TT_nldm_211120" from "/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib" has 42 cells (0 skipped: 0 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.21 sec
+Memory =   30.08 MB. Time =     0.21 sec
+Updated library "merged_lib_size_93" with additional 42 cells from library "asap7sc7p5t_AO_RVT_TT_nldm_211120".
+Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+Parsing finished successfully.  Parsing time =     0.06 sec
+Library "asap7sc7p5t_OA_RVT_TT_nldm_211120" from "/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib" has 34 cells (0 skipped: 0 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.19 sec
+Memory =   27.00 MB. Time =     0.19 sec
+Updated library "merged_lib_size_135" with additional 34 cells from library "asap7sc7p5t_OA_RVT_TT_nldm_211120".
+Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+No matching clock domain found. Not extracting any FF cells.
+
+12.2.1. Executed ABC.
+Extracted 3559 gates and 3885 wires to a netlist network with 326 inputs and 514 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache/yosys_merged_49850333.scl 
+ABC: Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 1000 
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: + &put 
+ABC: + stime 
+ABC: WireLoad = "none"  Gates =   2520 ( 13.4 %)   Cap =  1.2 ff ( 10.7 %)   Area =      215.57 ( 59.1 %)   Delay =   855.52 ps  (  5.0 %)               
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+12.2.2. Re-integrating ABC results.
+ABC RESULTS:   A2O1A1Ixp33_ASAP7_75t_R cells:       47
+ABC RESULTS:   A2O1A1O1Ixp25_ASAP7_75t_R cells:        1
+ABC RESULTS:   AND2x2_ASAP7_75t_R cells:       35
+ABC RESULTS:   AND3x1_ASAP7_75t_R cells:       24
+ABC RESULTS:   AO21x1_ASAP7_75t_R cells:       56
+ABC RESULTS:   AO22x1_ASAP7_75t_R cells:        4
+ABC RESULTS:   AO32x1_ASAP7_75t_R cells:        9
+ABC RESULTS:   AOI211xp5_ASAP7_75t_R cells:       22
+ABC RESULTS:   AOI21xp33_ASAP7_75t_R cells:      124
+ABC RESULTS:   AOI22xp33_ASAP7_75t_R cells:       22
+ABC RESULTS:   AOI311xp33_ASAP7_75t_R cells:        2
+ABC RESULTS:   AOI31xp33_ASAP7_75t_R cells:       12
+ABC RESULTS:   INVx1_ASAP7_75t_R cells:      338
+ABC RESULTS:   MAJIxp5_ASAP7_75t_R cells:      101
+ABC RESULTS:   MAJx2_ASAP7_75t_R cells:       18
+ABC RESULTS:   NAND2xp33_ASAP7_75t_R cells:      300
+ABC RESULTS:   NAND3xp33_ASAP7_75t_R cells:       18
+ABC RESULTS:   NAND4xp25_ASAP7_75t_R cells:        1
+ABC RESULTS:   NOR2xp33_ASAP7_75t_R cells:      258
+ABC RESULTS:   NOR3xp33_ASAP7_75t_R cells:       52
+ABC RESULTS:   NOR4xp25_ASAP7_75t_R cells:       14
+ABC RESULTS:   O2A1O1Ixp33_ASAP7_75t_R cells:       27
+ABC RESULTS:   OA211x2_ASAP7_75t_R cells:        2
+ABC RESULTS:   OA21x2_ASAP7_75t_R cells:       44
+ABC RESULTS:   OA22x2_ASAP7_75t_R cells:        9
+ABC RESULTS:   OAI211xp5_ASAP7_75t_R cells:        2
+ABC RESULTS:   OAI21xp33_ASAP7_75t_R cells:      194
+ABC RESULTS:   OAI22xp33_ASAP7_75t_R cells:       49
+ABC RESULTS:   OAI31xp33_ASAP7_75t_R cells:       47
+ABC RESULTS:   OR2x2_ASAP7_75t_R cells:       30
+ABC RESULTS:   OR3x1_ASAP7_75t_R cells:       14
+ABC RESULTS:   OR4x1_ASAP7_75t_R cells:        7
+ABC RESULTS:   OR5x1_ASAP7_75t_R cells:        9
+ABC RESULTS:   XNOR2xp5_ASAP7_75t_R cells:      522
+ABC RESULTS:   XOR2xp5_ASAP7_75t_R cells:      106
+ABC RESULTS:        internal signals:     3045
+ABC RESULTS:           input signals:      326
+ABC RESULTS:          output signals:      514
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 1947 unused wires.
+
+13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vec16_bcast_baseline..
+
+14. Printing statistics.
+
+=== vec16_bcast_baseline ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2596        - wires
+     2917        - wire bits
+        8        - public wires
+      329        - public wire bits
+        7        - ports
+      328        - port bits
+     2846  339.145 cells
+       47    4.112   A2O1A1Ixp33_ASAP7_75t_R
+        1    0.131   A2O1A1O1Ixp25_ASAP7_75t_R
+       35    3.062   AND2x2_ASAP7_75t_R
+       24      2.1   AND3x1_ASAP7_75t_R
+       56    4.899   AO21x1_ASAP7_75t_R
+        4    0.525   AO22x1_ASAP7_75t_R
+        9     1.05   AO32x1_ASAP7_75t_R
+       22    1.925   AOI211xp5_ASAP7_75t_R
+      124     9.04   AOI21xp33_ASAP7_75t_R
+       22    1.925   AOI22xp33_ASAP7_75t_R
+        2    0.204   AOI311xp33_ASAP7_75t_R
+       12     1.05   AOI31xp33_ASAP7_75t_R
+      326   123.58   DFFASRHQNx1_ASAP7_75t_R
+      338   14.784   INVx1_ASAP7_75t_R
+      101   10.308   MAJIxp5_ASAP7_75t_R
+       18    2.362   MAJx2_ASAP7_75t_R
+      300   17.496   NAND2xp33_ASAP7_75t_R
+       18    1.312   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+      258   15.047   NOR2xp33_ASAP7_75t_R
+       52    3.791   NOR3xp33_ASAP7_75t_R
+       14    1.225   NOR4xp25_ASAP7_75t_R
+       27    2.362   O2A1O1Ixp33_ASAP7_75t_R
+        2    0.233   OA211x2_ASAP7_75t_R
+       44    4.491   OA21x2_ASAP7_75t_R
+        9    1.312   OA22x2_ASAP7_75t_R
+        2    0.175   OAI211xp5_ASAP7_75t_R
+      194   14.143   OAI21xp33_ASAP7_75t_R
+       49    4.287   OAI22xp33_ASAP7_75t_R
+       47    4.112   OAI31xp33_ASAP7_75t_R
+       30    2.624   OR2x2_ASAP7_75t_R
+       14    1.225   OR3x1_ASAP7_75t_R
+        7    0.714   OR4x1_ASAP7_75t_R
+        9     1.05   OR5x1_ASAP7_75t_R
+      522   68.497   XNOR2xp5_ASAP7_75t_R
+      106   13.909   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\vec16_bcast_baseline': 339.145380
+     of which used for sequential elements: 123.580080 (36.44%)
+
+15. Executing Verilog backend.
+
+15.1. Executing BMUXMAP pass.
+
+15.2. Executing DEMUXMAP pass.
+Dumping module `\vec16_bcast_baseline'.
+
+End of script. Logfile hash: ed67cfb271, time: 1.01s, user: 1.01s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 63% 1x abc (0 sec), 21% 1x stat (0 sec), ...
+

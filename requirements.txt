@@ -1,0 +1,6 @@
+torch>=2.7.0
+transformers>=4.55.0
+numpy>=1.26.0
+z3-solver>=4.13.0
+yowasp-yosys>=0.40
+markdown-it-py>=3.0.0

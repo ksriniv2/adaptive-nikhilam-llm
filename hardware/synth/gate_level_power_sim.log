@@ -1,0 +1,22 @@
+Parsing 43 unique ASAP7 7.5T RVT Liberty cell models...
+
+=== POST-SYNTHESIS GATE-LEVEL NETLIST SIMULATION & ENERGY ESTIMATES (@ VDD=0.70V, Zero Wire-Load) ===
+conventional_mac_int4                    | TB=620/620 Trace=10000/10000 | CombTog(dec)=41.41 | E_trace=54.10 fJ | E_decode=59.63 fJ (comb=12.54, seq+clk=47.09) | Leak= 22.0 nW
+conventional_unsigned_bypass_mac_int4    | TB=620/620 Trace=10000/10000 | CombTog(dec)=56.23 | E_trace=62.83 fJ | E_decode=70.98 fJ (comb=16.87, seq+clk=54.12) | Leak= 27.9 nW
+nikhilam_mac_int4_uncentered             | TB=620/620 Trace=10000/10000 | CombTog(dec)=62.80 | E_trace=64.60 fJ | E_decode=75.18 fJ (comb=22.69, seq+clk=52.49) | Leak= 33.7 nW
+conventional_centered_baseline_mac_int4  | TB=620/620 Trace=10000/10000 | CombTog(dec)=31.61 | E_trace=43.33 fJ | E_decode=56.24 fJ (comb=12.18, seq+clk=44.06) | Leak= 24.3 nW
+conventional_centered_mac_int4           | TB=620/620 Trace=10000/10000 | CombTog(dec)=34.10 | E_trace=50.70 fJ | E_decode=61.23 fJ (comb=12.00, seq+clk=49.24) | Leak= 28.7 nW
+nikhilam_mac_int4_centered               | TB=620/620 Trace=10000/10000 | CombTog(dec)=38.04 | E_trace=50.83 fJ | E_decode=62.77 fJ (comb=14.05, seq+clk=48.72) | Leak= 30.5 nW
+
+=== POST-SYNTHESIS CONDITIONAL PATH BREAKDOWN (Synthetic 10k Decode Stream: 70.03% zero, 26.52% unit, 3.45% active) ===
+conventional_mac_int4                    | Zero=58.19 fJ (38.1 tog) | Unit=63.31 fJ (49.8 tog) | Active=61.42 fJ (45.0 tog)
+conventional_unsigned_bypass_mac_int4    | Zero=68.99 fJ (51.7 tog) | Unit=75.43 fJ (66.8 tog) | Active=78.06 fJ (68.3 tog)
+nikhilam_mac_int4_uncentered             | Zero=72.34 fJ (55.8 tog) | Unit=81.03 fJ (77.0 tog) | Active=89.15 fJ (97.8 tog)
+conventional_centered_baseline_mac_int4  | Zero=52.32 fJ (23.0 tog) | Unit=65.76 fJ (52.5 tog) | Active=64.50 fJ (51.1 tog)
+conventional_centered_mac_int4           | Zero=57.02 fJ (24.6 tog) | Unit=70.53 fJ (55.2 tog) | Active=77.38 fJ (69.9 tog)
+nikhilam_mac_int4_centered               | Zero=58.37 fJ (27.6 tog) | Unit=72.28 fJ (60.5 tog) | Active=81.01 fJ (81.1 tog)
+
+=== POST-SYNTHESIS GATE-LEVEL DYNAMIC ENERGY ESTIMATES HEAD-TO-HEAD ===
+Uncentered vs Baseline (59.63 fJ): Conv-Bypass = 70.98 fJ (-19.04%), Nikhilam = 75.18 fJ (-26.08%)
+Centered   vs Baseline (56.24 fJ): Conv-Bypass = 61.23 fJ (-8.89%), Nikhilam = 62.77 fJ (-11.62%)
+Centered Nikhilam vs Conv-Bypass: -2.51% total energy (34.10 -> 38.04 comb toggles/cycle)

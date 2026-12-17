@@ -1,0 +1,16 @@
+
+=== YOSYS ASAP7 7.5T RVT SYNTHESIS (16-Lane Tiles, ABC -D 1000 ps) ===
+tile16_dot_baseline      | cells=1720 (comb=1558) | area=208.363 um^2 (3572.8 GE) | seq=29.47% | ABC delay=1.81 ns (1810.92 ps vs 1.00 ns target)
+tile16_dot_nikhilam      | cells=2457 (comb=2295) | area=264.685 um^2 (4538.5 GE) | seq=23.20% | ABC delay=2.10 ns (2097.07 ps vs 1.00 ns target)
+vec16_bcast_baseline     | cells=2846 (comb=2520) | area=339.145 um^2 (5815.2 GE) | seq=36.44% | ABC delay=0.86 ns (855.52 ps vs 1.00 ns target)
+vec16_bcast_nikhilam     | cells=3462 (comb=3136) | area=383.017 um^2 (6567.5 GE) | seq=32.26% | ABC delay=2.24 ns (2238.44 ps vs 1.00 ns target)
+
+=== YOSYS FORMAL RTL SAT EQUIVALENCE (16-Lane Tiles) ===
+  [PASS] Group A: 16-Term Dot Tile (Baseline vs Nikhilam) (126738 vars, 357116 clauses)
+  [PASS] Group B: 16-Ch Broadcast Vector (Baseline vs Nikhilam) (184316 vars, 514812 clauses)
+
+=== POST-SYNTHESIS ENERGY ESTIMATES (2000 Synthetic Cycles, LLaMA-3.2-1B Marginals, 0 Mismatches) ===
+tile16_dot_baseline      | Total=415.90 fJ/tile (25.99 fJ/MAC) | Comb=203.10 fJ (12.69/MAC) | Seq+Clk=212.80 fJ (13.30/MAC) | CombTog= 510.8/cyc
+tile16_dot_nikhilam      | Total=448.98 fJ/tile (28.06 fJ/MAC) | Comb=208.30 fJ (13.02/MAC) | Seq+Clk=240.67 fJ (15.04/MAC) | CombTog= 536.6/cyc
+vec16_bcast_baseline     | Total=542.83 fJ/tile (33.93 fJ/MAC) | Comb=183.64 fJ (11.48/MAC) | Seq+Clk=359.19 fJ (22.45/MAC) | CombTog= 444.2/cyc
+vec16_bcast_nikhilam     | Total=554.88 fJ/tile (34.68 fJ/MAC) | Comb=203.22 fJ (12.70/MAC) | Seq+Clk=351.65 fJ (21.98/MAC) | CombTog= 484.2/cyc

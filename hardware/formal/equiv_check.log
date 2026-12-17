@@ -1,0 +1,40 @@
+==========================================================================================
+ Z3 SMT FORMAL ARITHMETIC & RTL EQUIVALENCE VERIFICATION
+ Target Architecture: Adaptive Radix-2^k Base-Deviation Nikhilam INT4 MAC
+ Timestamp: 2026-12-17 23:05:48 UTC
+==========================================================================================
+
+[FORMAL PROOF 1/5] Proving Theorem 1: Full MAC Equivalence...
+  Claim: Forall w in [0..15], x in [0..15], acc in [-32768..32767]:
+         nikhilam_mac_int4(w, x, acc) == conventional_mac_int4(w, x, acc)
+  >>> PROOF SUCCESSFUL: UNSAT (No counterexample exists).
+  >>> Theorem 1 is formally proven for ALL 256 operand pairs and ALL 65,536 accumulator states.
+
+[FORMAL PROOF 2/5] Proving Theorem 2: Centered Dot-Product RTL Equivalence...
+  Claim: Forall w in [0..15], x in [0..15]:
+         conventional_centered_mac_rtl(w, x) == nikhilam_centered_mac(w, x)
+  >>> PROOF SUCCESSFUL: UNSAT (No counterexample exists).
+  >>> Theorem 2 is formally proven: Centered RTL (including 5-bit sign extension) is 100% bit-identical.
+
+[FORMAL PROOF 3/5] Proving Theorem 3: Unit-Bypass Exactness...
+  Claim: Forall w, x where is_unit is TRUE:
+         unit_res == (dw * dx)
+  >>> PROOF SUCCESSFUL: UNSAT (No counterexample exists).
+  >>> Theorem 3 is formally proven: Unit bypass multiplexer produces exact multiplier product.
+
+[FORMAL PROOF 4/5] Proving Theorem 4: Zero-Bypass Exactness...
+  Claim: Forall w, x where is_zero is TRUE:
+         res_mult == 0 and shift_term == (w * x)
+  >>> PROOF SUCCESSFUL: UNSAT (No counterexample exists).
+  >>> Theorem 4 is formally proven: Zero-bypass shift term equals true product w * x.
+
+[FORMAL PROOF 5/5] Proving Theorem 5: Uncentered Direct Bypass Equivalence...
+  Claim: Forall w in [0..15], x in [0..15]:
+         conventional_unsigned_bypass_mac(w, x) == (w * x)
+  >>> PROOF SUCCESSFUL: UNSAT (No counterexample exists).
+  >>> Theorem 5 is formally proven: Conventional direct unsigned bypass is 100% bit-exact across all 256 pairs.
+
+==========================================================================================
+ FORMAL VERIFICATION SUMMARY: 5/5 THEOREMS PROVEN WITH ZERO COUNTEREXAMPLES
+ Status: MATHEMATICALLY & BIT-LEVEL IDENTICAL ACROSS ENTIRE HARDWARE STATE SPACE
+==========================================================================================

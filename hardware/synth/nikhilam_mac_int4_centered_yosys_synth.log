@@ -1,0 +1,697 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv
+hierarchy -top nikhilam_mac_int4 -chparam CENTERED_MODE 1
+rename nikhilam_mac_int4 nikhilam_mac_int4_centered
+proc; opt; memory; opt; fsm; opt; techmap; opt
+dfflibmap -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+abc -D 1000 -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib -script "+strash;ifraig;scorr;dc2;dretime;strash;&get -n;&dch -f;&nf {D};&put;stime"
+clean; opt_clean -purge
+stat -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib -liberty /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+write_verilog -noattr /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/synth/nikhilam_mac_int4_centered_asap7_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\nikhilam_mac_int4'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \CENTERED_MODE = 1
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\nikhilam_mac_int4'.
+Parameter \CENTERED_MODE = 1
+Generating RTLIL representation for module `$paramod\nikhilam_mac_int4\CENTERED_MODE=s32'00000000000000000000000000000001'.
+
+3.1. Analyzing design hierarchy..
+Top module:  \nikhilam_mac_int4
+
+3.2. Analyzing design hierarchy..
+Top module:  \nikhilam_mac_int4
+Removing unused module `$paramod\nikhilam_mac_int4\CENTERED_MODE=s32'00000000000000000000000000000001'.
+Removed 1 unused modules.
+Renaming module \nikhilam_mac_int4 to \nikhilam_mac_int4_centered.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66 in module nikhilam_mac_int4_centered.
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$63 in module nikhilam_mac_int4_centered.
+Marked 4 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$56 in module nikhilam_mac_int4_centered.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 2 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+     1/9: $0\active_mult_flag[0:0]
+     2/9: $0\unit_bypass_flag[0:0]
+     3/9: $0\zero_bypass_flag[0:0]
+     4/9: $0\valid_out[0:0]
+     5/9: $0\vld_r[0:0]
+     6/9: $0\acc_r[15:0]
+     7/9: $0\x_r[3:0]
+     8/9: $0\w_r[3:0]
+     9/9: $0\acc_out[15:0]
+Creating decoders for process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$63'.
+     1/2: $2\final_product[9:0]
+     2/2: $1\final_product[9:0]
+Creating decoders for process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$56'.
+     1/4: $4\unit_residual[4:0]
+     2/4: $3\unit_residual[4:0]
+     3/4: $2\unit_residual[4:0]
+     4/4: $1\unit_residual[4:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\nikhilam_mac_int4_centered.\final_product' from process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$63'.
+No latch inferred for signal `\nikhilam_mac_int4_centered.\unit_residual' from process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$56'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\nikhilam_mac_int4_centered.\acc_out' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$127' with positive edge clock and positive level reset.
+Creating register for signal `\nikhilam_mac_int4_centered.\valid_out' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$132' with positive edge clock and positive level reset.
+Creating register for signal `\nikhilam_mac_int4_centered.\zero_bypass_flag' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$137' with positive edge clock and positive level reset.
+Creating register for signal `\nikhilam_mac_int4_centered.\unit_bypass_flag' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$142' with positive edge clock and positive level reset.
+Creating register for signal `\nikhilam_mac_int4_centered.\active_mult_flag' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$147' with positive edge clock and positive level reset.
+Creating register for signal `\nikhilam_mac_int4_centered.\w_r' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$152' with positive edge clock and positive level reset.
+Creating register for signal `\nikhilam_mac_int4_centered.\x_r' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$157' with positive edge clock and positive level reset.
+Creating register for signal `\nikhilam_mac_int4_centered.\acc_r' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$162' with positive edge clock and positive level reset.
+Creating register for signal `\nikhilam_mac_int4_centered.\vld_r' using process `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+  created $adff cell `$procdff$167' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+Removing empty process `nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$66'.
+Found and cleaned up 2 empty switches in `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$63'.
+Removing empty process `nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$63'.
+Found and cleaned up 4 empty switches in `\nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$56'.
+Removing empty process `nikhilam_mac_int4_centered.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$56'.
+Cleaned up 7 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+<suppressed ~20 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 67 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Computing hashes of 54 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nikhilam_mac_int4_centered..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$118.
+    dead port 1/2 on $mux $procmux$112.
+    dead port 1/2 on $mux $procmux$109.
+    dead port 1/2 on $mux $procmux$103.
+    dead port 1/2 on $mux $procmux$100.
+    dead port 1/2 on $mux $procmux$97.
+    dead port 1/2 on $mux $procmux$88.
+Removed 7 multiplexer ports.
+<suppressed ~29 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nikhilam_mac_int4_centered.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 47 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$127 ($adff) from module nikhilam_mac_int4_centered (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:123$add$68_Y, Q = \acc_out).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+Removed 4 unused cells and 81 unused wires.
+<suppressed ~8 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nikhilam_mac_int4_centered..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nikhilam_mac_int4_centered.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 41 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing MEMORY pass.
+
+6.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+
+6.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+
+6.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 41 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nikhilam_mac_int4_centered..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nikhilam_mac_int4_centered.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 41 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+
+7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing FSM pass (extract and optimize FSM).
+
+8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+
+8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 41 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Removed a total of 0 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nikhilam_mac_int4_centered..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nikhilam_mac_int4_centered.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 41 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+
+9.9. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing TECHMAP pass (map to technology primitives).
+
+10.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+10.2. Continuing TECHMAP pass.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$mul:Y_WIDTH=10:B_WIDTH=5:A_WIDTH=5:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:Y_WIDTH=10:B_WIDTH=5:A_WIDTH=5:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:Y_WIDTH=10:B_WIDTH=5:A_WIDTH=5:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $eq.
+Running "alumacc" on wrapper $extern:wrap:$neg:Y_WIDTH=5:A_WIDTH=5:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:Y_WIDTH=5:A_WIDTH=5:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:Y_WIDTH=5:A_WIDTH=5:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=16:B_WIDTH=16:A_WIDTH=16:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=16:B_WIDTH=16:A_WIDTH=16:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=16:B_WIDTH=16:A_WIDTH=16:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$f47943a1f8520b2e9fab25220c0025f020e7013b\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \res_a * \res_b (5x5 bits, signed)
+Using template $paramod$3e96e356bb68fcbd4f9c12f6d97ec8513d1af8c6\_90_alu for cells of type $alu.
+Using template $paramod$d4c0c20b0ee59f495e14575c4397dc0a6dd9e8e6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~806 debug messages>
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+<suppressed ~446 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 535 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Computing hashes of 500 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Computing hashes of 491 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Computing hashes of 483 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Computing hashes of 480 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Computing hashes of 476 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Computing hashes of 474 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Computing hashes of 473 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+<suppressed ~186 debug messages>
+Removed a total of 62 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nikhilam_mac_int4_centered..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nikhilam_mac_int4_centered.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 473 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+Removed 42 unused cells and 374 unused wires.
+<suppressed ~43 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nikhilam_mac_int4_centered..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nikhilam_mac_int4_centered.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nikhilam_mac_int4_centered'.
+Computing hashes of 431 cells of `\nikhilam_mac_int4_centered'.
+Finding duplicate cells in `\nikhilam_mac_int4_centered'.
+Removed a total of 0 cells.
+
+11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nikhilam_mac_int4_centered.
+
+11.16. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell DFFLQNx1_ASAP7_75t_R (inv, pins=3, area=0.29) is a direct match for cell type $_DFF_N_.
+  cell DFFHQNx1_ASAP7_75t_R (inv, pins=3, area=0.29) is a direct match for cell type $_DFF_P_.
+  cell DFFASRHQNx1_ASAP7_75t_R (inv, pins=5, area=0.38) is a direct match for cell type $_DFFSR_PNN_.
+  cell DLLx1_ASAP7_75t_R (noninv, pins=3, area=0.22) is a direct match for cell type $_DLATCH_N_.
+  cell DHLx1_ASAP7_75t_R (noninv, pins=3, area=0.22) is a direct match for cell type $_DLATCH_P_.
+  final dff/dlatch cell mappings:
+    \DFFLQNx1_ASAP7_75t_R _DFF_N_ (.CLK( C), .D( D), .QN(~Q));
+    \DFFHQNx1_ASAP7_75t_R _DFF_P_ (.CLK( C), .D( D), .QN(~Q));
+    unmapped dff/dlatch cell: $_DFF_NN0_
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    unmapped dff/dlatch cell: $_DFF_PN0_
+    unmapped dff/dlatch cell: $_DFF_PN1_
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    unmapped dff/dlatch cell: $_DFFE_PP_
+    unmapped dff/dlatch cell: $_DFFSR_NNN_
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \DFFASRHQNx1_ASAP7_75t_R _DFFSR_PNN_ (.CLK( C), .D( D), .QN(~Q), .RESETN( R), .SETN( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \DLLx1_ASAP7_75t_R _DLATCH_N_ (.CLK( E), .D( D), .Q( Q));
+    \DHLx1_ASAP7_75t_R _DLATCH_P_ (.CLK( E), .D( D), .Q( Q));
+    unmapped dff/dlatch cell: $_DLATCH_NN0_
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    unmapped dff/dlatch cell: $_DLATCH_PN0_
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+12.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~8 debug messages>
+Mapping DFF/DLATCH cells in module `\nikhilam_mac_int4_centered':
+  mapped 45 $_DFFSR_PNN_ cells to \DFFASRHQNx1_ASAP7_75t_R cells.
+
+13. Executing ABC pass (technology mapping using ABC).
+
+13.1. Summary of detected clock domains:
+  492 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+13.2. Extracting gate netlist of module `\nikhilam_mac_int4_centered' to `<abc-temp-dir>/input.blif'..
+======== ABC command line "source /tmp/yosys-liberty-scl-cache/yosys_merged_scl_convert_49850333_0.script"
+Parsing finished successfully.  Parsing time =     0.01 sec
+Library "asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120" from "/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib" has 56 cells (0 skipped: 0 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.02 sec
+Memory =    3.35 MB. Time =     0.02 sec
+Warnings: genlib library reader cannot detect the buffer gate.
+Some parts of the supergate-based technology mapper may not work correctly.
+Warnings: genlib library reader cannot detect the invertor gate.
+Some parts of the supergate-based technology mapper may not work correctly.
+Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+Parsing finished successfully.  Parsing time =     0.00 sec
+Library "asap7sc7p5t_INVBUF_RVT_TT_nldm_211120" from "/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib" has 37 cells (0 skipped: 0 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.00 sec
+Memory =    0.44 MB. Time =     0.00 sec
+Updated library "asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120" with additional 37 cells from library "asap7sc7p5t_INVBUF_RVT_TT_nldm_211120".
+Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+Parsing finished successfully.  Parsing time =     0.07 sec
+Library "asap7sc7p5t_AO_RVT_TT_nldm_211120" from "/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib" has 42 cells (0 skipped: 0 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.20 sec
+Memory =   30.08 MB. Time =     0.20 sec
+Updated library "merged_lib_size_93" with additional 42 cells from library "asap7sc7p5t_AO_RVT_TT_nldm_211120".
+Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+Parsing finished successfully.  Parsing time =     0.06 sec
+Library "asap7sc7p5t_OA_RVT_TT_nldm_211120" from "/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib" has 34 cells (0 skipped: 0 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.18 sec
+Memory =   27.00 MB. Time =     0.18 sec
+Updated library "merged_lib_size_135" with additional 34 cells from library "asap7sc7p5t_OA_RVT_TT_nldm_211120".
+Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+No matching clock domain found. Not extracting any FF cells.
+
+13.2.1. Executed ABC.
+Extracted 447 gates and 493 wires to a netlist network with 45 inputs and 40 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache/yosys_merged_49850333.scl 
+ABC: Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 1000 
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: Warning: Relaxing user-specified delay target from 1000.00 to 1000.00.
+ABC: + &put 
+ABC: + stime 
+ABC: WireLoad = "none"  Gates =    246 ( 14.6 %)   Cap =  1.1 ff (  8.2 %)   Area =       19.99 ( 65.0 %)   Delay =   880.53 ps  ( 30.9 %)               
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+13.2.2. Re-integrating ABC results.
+ABC RESULTS:   A2O1A1Ixp33_ASAP7_75t_R cells:        5
+ABC RESULTS:   AND2x2_ASAP7_75t_R cells:        4
+ABC RESULTS:   AND3x1_ASAP7_75t_R cells:        3
+ABC RESULTS:   AO21x1_ASAP7_75t_R cells:        7
+ABC RESULTS:   AO22x1_ASAP7_75t_R cells:        2
+ABC RESULTS:   AO32x1_ASAP7_75t_R cells:        1
+ABC RESULTS:   AOI211xp5_ASAP7_75t_R cells:        5
+ABC RESULTS:   AOI21xp33_ASAP7_75t_R cells:       10
+ABC RESULTS:   AOI221xp5_ASAP7_75t_R cells:        4
+ABC RESULTS:   AOI22xp33_ASAP7_75t_R cells:        3
+ABC RESULTS:   AOI31xp33_ASAP7_75t_R cells:        1
+ABC RESULTS:   AOI32xp33_ASAP7_75t_R cells:        2
+ABC RESULTS:   INVx1_ASAP7_75t_R cells:       36
+ABC RESULTS:   MAJIxp5_ASAP7_75t_R cells:        6
+ABC RESULTS:   NAND2xp33_ASAP7_75t_R cells:       33
+ABC RESULTS:   NAND3xp33_ASAP7_75t_R cells:        4
+ABC RESULTS:   NAND4xp25_ASAP7_75t_R cells:        1
+ABC RESULTS:   NAND5xp2_ASAP7_75t_R cells:        1
+ABC RESULTS:   NOR2xp33_ASAP7_75t_R cells:       25
+ABC RESULTS:   NOR3xp33_ASAP7_75t_R cells:        9
+ABC RESULTS:   NOR4xp25_ASAP7_75t_R cells:        5
+ABC RESULTS:   O2A1O1Ixp33_ASAP7_75t_R cells:        3
+ABC RESULTS:   OA211x2_ASAP7_75t_R cells:        1
+ABC RESULTS:   OA21x2_ASAP7_75t_R cells:        2
+ABC RESULTS:   OAI211xp5_ASAP7_75t_R cells:        2
+ABC RESULTS:   OAI21xp33_ASAP7_75t_R cells:       12
+ABC RESULTS:   OAI22xp33_ASAP7_75t_R cells:        3
+ABC RESULTS:   OAI31xp33_ASAP7_75t_R cells:        4
+ABC RESULTS:   OR2x2_ASAP7_75t_R cells:        7
+ABC RESULTS:   OR3x1_ASAP7_75t_R cells:        2
+ABC RESULTS:   XNOR2xp5_ASAP7_75t_R cells:       23
+ABC RESULTS:   XOR2xp5_ASAP7_75t_R cells:       20
+ABC RESULTS:        internal signals:      408
+ABC RESULTS:           input signals:       45
+ABC RESULTS:          output signals:       40
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 226 unused wires.
+
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nikhilam_mac_int4_centered..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+15. Printing statistics.
+
+=== nikhilam_mac_int4_centered ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      282        - wires
+      318        - wire bits
+       12        - public wires
+       48        - public wire bits
+       11        - ports
+       47        - port bits
+      291   37.048 cells
+        5    0.437   A2O1A1Ixp33_ASAP7_75t_R
+        4     0.35   AND2x2_ASAP7_75t_R
+        3    0.262   AND3x1_ASAP7_75t_R
+        7    0.612   AO21x1_ASAP7_75t_R
+        2    0.262   AO22x1_ASAP7_75t_R
+        1    0.117   AO32x1_ASAP7_75t_R
+        5    0.437   AOI211xp5_ASAP7_75t_R
+       10    0.729   AOI21xp33_ASAP7_75t_R
+        4    0.408   AOI221xp5_ASAP7_75t_R
+        3    0.262   AOI22xp33_ASAP7_75t_R
+        1    0.087   AOI31xp33_ASAP7_75t_R
+        2    0.204   AOI32xp33_ASAP7_75t_R
+       45   17.059   DFFASRHQNx1_ASAP7_75t_R
+       36    1.575   INVx1_ASAP7_75t_R
+        6    0.612   MAJIxp5_ASAP7_75t_R
+       33    1.925   NAND2xp33_ASAP7_75t_R
+        4    0.292   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+        1    0.102   NAND5xp2_ASAP7_75t_R
+       25    1.458   NOR2xp33_ASAP7_75t_R
+        9    0.656   NOR3xp33_ASAP7_75t_R
+        5    0.437   NOR4xp25_ASAP7_75t_R
+        3    0.262   O2A1O1Ixp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+        2    0.204   OA21x2_ASAP7_75t_R
+        2    0.175   OAI211xp5_ASAP7_75t_R
+       12    0.875   OAI21xp33_ASAP7_75t_R
+        3    0.262   OAI22xp33_ASAP7_75t_R
+        4     0.35   OAI31xp33_ASAP7_75t_R
+        7    0.612   OR2x2_ASAP7_75t_R
+        2    0.175   OR3x1_ASAP7_75t_R
+       23    3.018   XNOR2xp5_ASAP7_75t_R
+       20    2.624   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\nikhilam_mac_int4_centered': 37.047780
+     of which used for sequential elements: 17.058600 (46.04%)
+
+16. Executing Verilog backend.
+
+16.1. Executing BMUXMAP pass.
+
+16.2. Executing DEMUXMAP pass.
+Dumping module `\nikhilam_mac_int4_centered'.
+
+End of script. Logfile hash: 356737599b, time: 0.76s, user: 0.76s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 65% 1x abc (0 sec), 28% 1x stat (0 sec), ...
+

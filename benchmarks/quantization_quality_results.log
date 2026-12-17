@@ -1,0 +1,14 @@
+===================================================================================================================
+ REPRODUCIBLE QUANTIZATION QUALITY & BYPASS BENCHMARK (unsloth/Llama-3.2-1B, rev=9535bd9b1d1dea6acafbdc4813b728796aeb28da)
+ Corpus: 6 concatenated multi-domain prompts | Token length: 151 | Protocol: Shifted NLL PPL
+===================================================================================================================
+FP32 Baseline                          | PPL=   122.12 | (FP32 reference)
+W4A4 Per-Ch/Per-Tok RTN (Unsmoothed)   | PPL= 18444.67 | Zero=61.11% | Unit=31.50% | Active= 7.39% | Bypass=92.61%
+W4A4 Group(128) Unrotated              | PPL=   386.97 | Zero=44.02% | Unit=39.17% | Active=16.81% | Bypass=83.19%
+W4A4 Group(128) + Hadamard H_128       | PPL=   205.97 | Zero=29.83% | Unit=40.21% | Active=29.96% | Bypass=70.04%
+W4A8 Group(128) Unrotated              | PPL=   189.19 | Zero=19.66% | Unit=32.06% | Active=48.28% | Bypass=51.72%
+W4A8 Group(128) + Hadamard H_128       | PPL=   172.58 | Zero=16.89% | Unit=30.19% | Active=52.92% | Bypass=47.08%
+W8A8 Group(128) Unrotated              | PPL=   121.58 | Zero= 4.01% | Unit= 6.56% | Active=89.43% | Bypass=10.57%
+W8A8 Group(128) + Hadamard H_128       | PPL=   121.95 | Zero= 1.81% | Unit= 3.53% | Active=94.66% | Bypass= 5.34%
+
+Saved structured output to /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/benchmarks/quantization_quality_results.json

@@ -1,0 +1,5 @@
+CXXRTL TB Ops Verified (6 RTL DUTs): 620 / 620
+CXXRTL Trace Ops Verified (6 RTL DUTs): 10000 / 10000
+Total Arithmetic Mismatches: 0
+Trace Flag Counts (nikhilam_centered): zero=9690, unit=285, active=25
+

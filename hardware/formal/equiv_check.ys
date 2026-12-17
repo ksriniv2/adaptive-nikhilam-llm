@@ -1,0 +1,26 @@
+# equiv_check.ys
+# Formal Sequential Equivalence Checking for Conventional vs Nikhilam INT4 MAC
+# Tool: Yosys 0.72+ SAT Solver
+# Author: Karthik Srinivasan
+
+# Read conventional baseline design
+read_verilog -sv hardware/rtl/conventional_mac_int4.sv
+rename conventional_mac_int4 gold
+
+# Read Nikhilam uncentered design
+read_verilog -sv hardware/rtl/nikhilam_mac_int4.sv
+chparam -set CENTERED_MODE 0 nikhilam_mac_int4
+rename nikhilam_mac_int4 gate
+
+# Remove bypass telemetry ports absent in baseline gold module before constructing miter
+delete gate/zero_bypass_flag gate/unit_bypass_flag gate/active_mult_flag
+proc; opt
+
+# Construct miter circuit across acc_out and valid_out
+miter -equiv -flatten -make_outputs -ignore_gold_x gold gate miter_mac
+hierarchy -top miter_mac
+flatten; opt
+async2sync
+
+# Prove equivalence across post-reset pipeline cycles for all 4-bit inputs and 16-bit acc_in
+sat -seq 5 -prove trigger 0 -set-at 1 in_rst_n 0 -set-at 2 in_rst_n 1 -set-at 3 in_rst_n 1 -set-at 4 in_rst_n 1 -set-at 5 in_rst_n 1 -verify miter_mac

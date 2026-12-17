@@ -1,0 +1,22 @@
+# Python / OS caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+
+# Virtual environments
+.venv
+.venv/
+.eda-venv
+.eda-venv/
+venv
+venv/
+
+# Large third-party ASAP7 PDK Liberty files (re-linked via hardware/scripts/setup_eda.sh)
+hardware/asap7/*.lib
+
+# Compiled native CXXRTL binaries and large VCD waveforms
+hardware/synth/cxxrtl_build/
+hardware/synth/*.vcd
+hardware/synth/sim_driver

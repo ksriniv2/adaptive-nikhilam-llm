@@ -1,0 +1,1826 @@
+--- Uncentered: Conventional vs Nikhilam ---
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv
+rename conventional_mac_int4 gold
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv
+chparam -set CENTERED_MODE 0 nikhilam_mac_int4
+rename nikhilam_mac_int4 gate
+delete gate/zero_bypass_flag gate/unit_bypass_flag gate/active_mult_flag
+proc; opt
+miter -equiv -flatten -make_outputs -ignore_gold_x gold gate miter_mac
+hierarchy -top miter_mac
+flatten; opt
+async2sync
+sat -seq 5 -prove trigger 0 -set-at 1 in_rst_n 0 -set-at 2 in_rst_n 1 -set-at 3 in_rst_n 1 -set-at 4 in_rst_n 1 -set-at 5 in_rst_n 1 -verify miter_mac
+' --
+
+1. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\conventional_mac_int4'.
+Successfully finished Verilog frontend.
+Renaming module \conventional_mac_int4 to \gold.
+
+2. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\nikhilam_mac_int4'.
+Successfully finished Verilog frontend.
+Parameter \CENTERED_MODE = 0
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\nikhilam_mac_int4'.
+Parameter \CENTERED_MODE = 0
+Generating RTLIL representation for module `$paramod\nikhilam_mac_int4\CENTERED_MODE=s32'00000000000000000000000000000000'.
+Renaming module \nikhilam_mac_int4 to \gate.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70 in module gate.
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$67 in module gate.
+Marked 4 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$60 in module gate.
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2 in module gold.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 2 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+Found async reset \rst_n in `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+     1/9: $0\active_mult_flag[0:0]
+     2/9: $0\unit_bypass_flag[0:0]
+     3/9: $0\zero_bypass_flag[0:0]
+     4/9: $0\valid_out[0:0]
+     5/9: $0\vld_r[0:0]
+     6/9: $0\acc_r[15:0]
+     7/9: $0\x_r[3:0]
+     8/9: $0\w_r[3:0]
+     9/9: $0\acc_out[15:0]
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$67'.
+     1/2: $2\final_product[9:0]
+     2/2: $1\final_product[9:0]
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$60'.
+     1/4: $4\unit_residual[4:0]
+     2/4: $3\unit_residual[4:0]
+     3/4: $2\unit_residual[4:0]
+     4/4: $1\unit_residual[4:0]
+Creating decoders for process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+     1/6: $0\valid_out[0:0]
+     2/6: $0\vld_reg[0:0]
+     3/6: $0\acc_reg[15:0]
+     4/6: $0\x_reg[3:0]
+     5/6: $0\w_reg[3:0]
+     6/6: $0\acc_out[15:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\gate.\final_product' from process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$67'.
+No latch inferred for signal `\gate.\unit_residual' from process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$60'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gate.\acc_out' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+  created $adff cell `$procdff$137' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\valid_out' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+  created $adff cell `$procdff$142' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\w_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+  created $adff cell `$procdff$147' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\x_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+  created $adff cell `$procdff$152' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\acc_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+  created $adff cell `$procdff$157' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\vld_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+  created $adff cell `$procdff$162' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_out' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$167' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\valid_out' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$172' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\w_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$177' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\x_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$182' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$187' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\vld_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$192' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$70'.
+Found and cleaned up 2 empty switches in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$67'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$67'.
+Found and cleaned up 4 empty switches in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$60'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$60'.
+Found and cleaned up 1 empty switch in `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+Removing empty process `gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+Cleaned up 8 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+<suppressed ~14 debug messages>
+Optimizing module gold.
+<suppressed ~12 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 61 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Computing hashes of 51 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\gold'.
+Computing hashes of 17 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Computing hashes of 12 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+<suppressed ~15 debug messages>
+Removed a total of 15 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$122.
+    dead port 1/2 on $mux $procmux$116.
+    dead port 1/2 on $mux $procmux$113.
+    dead port 1/2 on $mux $procmux$107.
+    dead port 1/2 on $mux $procmux$104.
+    dead port 1/2 on $mux $procmux$101.
+    dead port 1/2 on $mux $procmux$92.
+    dead port 1/2 on $mux $procmux$80.
+    dead port 2/2 on $mux $procmux$80.
+    dead port 1/2 on $mux $procmux$77.
+    dead port 2/2 on $mux $procmux$77.
+    dead port 1/2 on $mux $procmux$74.
+    dead port 2/2 on $mux $procmux$74.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 13 multiplexer ports.
+<suppressed ~27 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 41 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Finding identical cells in module `\gold'.
+Computing hashes of 12 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$137 ($adff) from module gate (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:123$add$72_Y, Q = \acc_out).
+Adding EN signal on $procdff$167 ($adff) from module gold (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:45$add$4_Y, Q = \acc_out).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+Removed 6 unused cells and 98 unused wires.
+<suppressed ~8 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 38 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Finding identical cells in module `\gold'.
+Computing hashes of 9 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter_mac" with gold cell "gold" and gate cell "gate".
+
+6.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+6.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \miter_mac
+
+7.2. Analyzing design hierarchy..
+Top module:  \miter_mac
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+8. Executing FLATTEN pass (flatten design).
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 74 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 70 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 70 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 69 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 68 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 67 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+<suppressed ~2 debug messages>
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 65 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Removed a total of 0 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+Removed 2 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 63 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Removed a total of 0 cells.
+
+9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+
+9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+9.23. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing ASYNC2SYNC pass.
+Replacing miter_mac.$flatten\gate.$procdff$157 ($adff): ARST=\in_rst_n, D=\in_acc_in, Q=\gate.acc_r
+Replacing miter_mac.$flatten\gate.$procdff$152 ($adff): ARST=\in_rst_n, D=\in_x_in, Q=\gate.x_r
+Replacing miter_mac.$flatten\gate.$procdff$162 ($adff): ARST=\in_rst_n, D=\in_valid_in, Q=\gate.vld_r
+Replacing miter_mac.$flatten\gate.$auto$ff.cc:337:slice$193 ($adffe): ARST=\in_rst_n, D=$flatten\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:123$add$72_Y, Q=\gate.acc_out
+Replacing miter_mac.$flatten\gold.$auto$ff.cc:337:slice$194 ($adffe): ARST=\in_rst_n, D=$flatten\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:45$add$4_Y, Q=\gold.acc_out
+Replacing miter_mac.$flatten\gate.$procdff$147 ($adff): ARST=\in_rst_n, D=\in_w_in, Q=\gate.w_r
+Replacing miter_mac.$flatten\gate.$procdff$142 ($adff): ARST=\in_rst_n, D=$flatten\gate.$0\valid_out[0:0], Q=\gate.valid_out
+
+11. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \in_rst_n = 1'0
+Final constraint equation: \in_rst_n = 1'0
+Imported 70 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 2:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 70 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 3:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 70 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 4:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 70 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 5:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 70 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Solving problem with 15743 variables and 43661 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: dd61f2494a, time: 0.08s, user: 0.09s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 86% 1x sat (0 sec), 3% 4x read_verilog (0 sec), ...
+
+
+--- Uncentered: Conventional vs Direct Bypass ---
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv
+rename conventional_mac_int4 gold
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv
+
+rename conventional_unsigned_bypass_mac_int4 gate
+delete gate/zero_bypass_flag gate/unit_bypass_flag gate/active_mult_flag
+proc; opt
+miter -equiv -flatten -make_outputs -ignore_gold_x gold gate miter_mac
+hierarchy -top miter_mac
+flatten; opt
+async2sync
+sat -seq 5 -prove trigger 0 -set-at 1 in_rst_n 0 -set-at 2 in_rst_n 1 -set-at 3 in_rst_n 1 -set-at 4 in_rst_n 1 -set-at 5 in_rst_n 1 -verify miter_mac
+' --
+
+1. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\conventional_mac_int4'.
+Successfully finished Verilog frontend.
+Renaming module \conventional_mac_int4 to \gold.
+
+2. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\conventional_unsigned_bypass_mac_int4'.
+Successfully finished Verilog frontend.
+Renaming module \conventional_unsigned_bypass_mac_int4 to \gate.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34 in module gate.
+Marked 7 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:60$proc$24 in module gate.
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2 in module gold.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 1 assignment to connection.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+Found async reset \rst_n in `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~9 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+     1/9: $0\active_mult_flag[0:0]
+     2/9: $0\unit_bypass_flag[0:0]
+     3/9: $0\zero_bypass_flag[0:0]
+     4/9: $0\valid_out[0:0]
+     5/9: $0\vld_r[0:0]
+     6/9: $0\acc_r[15:0]
+     7/9: $0\x_r[3:0]
+     8/9: $0\w_r[3:0]
+     9/9: $0\acc_out[15:0]
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:60$proc$24'.
+     1/7: $7\shift_product[7:0]
+     2/7: $6\shift_product[7:0]
+     3/7: $5\shift_product[7:0]
+     4/7: $4\shift_product[7:0]
+     5/7: $3\shift_product[7:0]
+     6/7: $2\shift_product[7:0]
+     7/7: $1\shift_product[7:0]
+Creating decoders for process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+     1/6: $0\valid_out[0:0]
+     2/6: $0\vld_reg[0:0]
+     3/6: $0\acc_reg[15:0]
+     4/6: $0\x_reg[3:0]
+     5/6: $0\w_reg[3:0]
+     6/6: $0\acc_out[15:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\gate.\shift_product' from process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:60$proc$24'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gate.\acc_out' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+  created $adff cell `$procdff$146' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\valid_out' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+  created $adff cell `$procdff$151' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\w_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+  created $adff cell `$procdff$156' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\x_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+  created $adff cell `$procdff$161' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\acc_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+  created $adff cell `$procdff$166' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\vld_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+  created $adff cell `$procdff$171' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_out' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$176' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\valid_out' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$181' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\w_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$186' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\x_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$191' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$196' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\vld_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+  created $adff cell `$procdff$201' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:92$proc$34'.
+Found and cleaned up 7 empty switches in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:60$proc$24'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:60$proc$24'.
+Found and cleaned up 1 empty switch in `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+Removing empty process `gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:30$proc$2'.
+Cleaned up 9 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+<suppressed ~14 debug messages>
+Optimizing module gold.
+<suppressed ~12 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 75 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Computing hashes of 68 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\gold'.
+Computing hashes of 17 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Computing hashes of 12 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+<suppressed ~15 debug messages>
+Removed a total of 12 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$131.
+    dead port 1/2 on $mux $procmux$125.
+    dead port 1/2 on $mux $procmux$122.
+    dead port 1/2 on $mux $procmux$116.
+    dead port 1/2 on $mux $procmux$113.
+    dead port 1/2 on $mux $procmux$110.
+    dead port 1/2 on $mux $procmux$104.
+    dead port 1/2 on $mux $procmux$101.
+    dead port 1/2 on $mux $procmux$98.
+    dead port 1/2 on $mux $procmux$95.
+    dead port 1/2 on $mux $procmux$89.
+    dead port 1/2 on $mux $procmux$86.
+    dead port 1/2 on $mux $procmux$83.
+    dead port 1/2 on $mux $procmux$80.
+    dead port 1/2 on $mux $procmux$77.
+    dead port 1/2 on $mux $procmux$71.
+    dead port 1/2 on $mux $procmux$68.
+    dead port 1/2 on $mux $procmux$65.
+    dead port 1/2 on $mux $procmux$62.
+    dead port 1/2 on $mux $procmux$59.
+    dead port 1/2 on $mux $procmux$56.
+    dead port 1/2 on $mux $procmux$44.
+    dead port 2/2 on $mux $procmux$44.
+    dead port 1/2 on $mux $procmux$41.
+    dead port 2/2 on $mux $procmux$41.
+    dead port 1/2 on $mux $procmux$38.
+    dead port 2/2 on $mux $procmux$38.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 27 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 44 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Finding identical cells in module `\gold'.
+Computing hashes of 12 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$146 ($adff) from module gate (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:110$add$36_Y, Q = \acc_out).
+Adding EN signal on $procdff$176 ($adff) from module gold (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:45$add$4_Y, Q = \acc_out).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+Removed 6 unused cells and 129 unused wires.
+<suppressed ~8 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 41 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Finding identical cells in module `\gold'.
+Computing hashes of 9 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+4.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter_mac" with gold cell "gold" and gate cell "gate".
+
+5.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \miter_mac
+
+6.2. Analyzing design hierarchy..
+Top module:  \miter_mac
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+7. Executing FLATTEN pass (flatten design).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 77 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 73 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 73 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 72 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 71 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 70 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+<suppressed ~2 debug messages>
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 68 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+Removed 2 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 66 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing ASYNC2SYNC pass.
+Replacing miter_mac.$flatten\gate.$procdff$166 ($adff): ARST=\in_rst_n, D=\in_acc_in, Q=\gate.acc_r
+Replacing miter_mac.$flatten\gate.$procdff$161 ($adff): ARST=\in_rst_n, D=\in_x_in, Q=\gate.x_r
+Replacing miter_mac.$flatten\gate.$procdff$171 ($adff): ARST=\in_rst_n, D=\in_valid_in, Q=\gate.vld_r
+Replacing miter_mac.$flatten\gate.$auto$ff.cc:337:slice$202 ($adffe): ARST=\in_rst_n, D=$flatten\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_unsigned_bypass_mac_int4.sv:110$add$36_Y, Q=\gate.acc_out
+Replacing miter_mac.$flatten\gate.$procdff$156 ($adff): ARST=\in_rst_n, D=\in_w_in, Q=\gate.w_r
+Replacing miter_mac.$flatten\gold.$auto$ff.cc:337:slice$203 ($adffe): ARST=\in_rst_n, D=$flatten\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_mac_int4.sv:45$add$4_Y, Q=\gold.acc_out
+Replacing miter_mac.$flatten\gate.$procdff$151 ($adff): ARST=\in_rst_n, D=$flatten\gate.$0\valid_out[0:0], Q=\gate.valid_out
+
+10. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \in_rst_n = 1'0
+Final constraint equation: \in_rst_n = 1'0
+Imported 73 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 2:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 73 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 3:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 73 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 4:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 73 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 5:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 73 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Solving problem with 14293 variables and 39201 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 3ee9c2b3bd, time: 0.07s, user: 0.07s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 84% 1x sat (0 sec), 4% 4x read_verilog (0 sec), ...
+
+
+--- Centered: Baseline vs Conv Bypass ---
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv
+rename conventional_centered_baseline_mac_int4 gold
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv
+
+rename conventional_centered_mac_int4 gate
+delete gate/zero_bypass_flag gate/unit_bypass_flag gate/active_mult_flag
+proc; opt
+miter -equiv -flatten -make_outputs -ignore_gold_x gold gate miter_mac
+hierarchy -top miter_mac
+flatten; opt
+async2sync
+sat -seq 5 -prove trigger 0 -set-at 1 in_rst_n 0 -set-at 2 in_rst_n 1 -set-at 3 in_rst_n 1 -set-at 4 in_rst_n 1 -set-at 5 in_rst_n 1 -verify miter_mac
+' --
+
+1. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\conventional_centered_baseline_mac_int4'.
+Successfully finished Verilog frontend.
+Renaming module \conventional_centered_baseline_mac_int4 to \gold.
+
+2. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\conventional_centered_mac_int4'.
+Successfully finished Verilog frontend.
+Renaming module \conventional_centered_mac_int4 to \gate.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35 in module gate.
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:87$proc$34 in module gate.
+Marked 4 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:70$proc$24 in module gate.
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4 in module gold.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+Found async reset \rst_n in `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+     1/9: $0\active_mult_flag[0:0]
+     2/9: $0\unit_bypass_flag[0:0]
+     3/9: $0\zero_bypass_flag[0:0]
+     4/9: $0\valid_out[0:0]
+     5/9: $0\vld_r[0:0]
+     6/9: $0\acc_r[15:0]
+     7/9: $0\x_r[3:0]
+     8/9: $0\w_r[3:0]
+     9/9: $0\acc_out[15:0]
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:87$proc$34'.
+     1/2: $2\centered_product[7:0]
+     2/2: $1\centered_product[7:0]
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:70$proc$24'.
+     1/4: $4\unit_residual[4:0]
+     2/4: $3\unit_residual[4:0]
+     3/4: $2\unit_residual[4:0]
+     4/4: $1\unit_residual[4:0]
+Creating decoders for process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+     1/6: $0\valid_out[0:0]
+     2/6: $0\vld_reg[0:0]
+     3/6: $0\acc_reg[15:0]
+     4/6: $0\x_reg[3:0]
+     5/6: $0\w_reg[3:0]
+     6/6: $0\acc_out[15:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\gate.\centered_product' from process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:87$proc$34'.
+No latch inferred for signal `\gate.\unit_residual' from process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:70$proc$24'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gate.\acc_out' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+  created $adff cell `$procdff$102' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\valid_out' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+  created $adff cell `$procdff$107' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\w_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+  created $adff cell `$procdff$112' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\x_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+  created $adff cell `$procdff$117' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\acc_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+  created $adff cell `$procdff$122' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\vld_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+  created $adff cell `$procdff$127' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_out' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$132' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\valid_out' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$137' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\w_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$142' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\x_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$147' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$152' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\vld_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$157' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:98$proc$35'.
+Found and cleaned up 2 empty switches in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:87$proc$34'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:87$proc$34'.
+Found and cleaned up 4 empty switches in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:70$proc$24'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:70$proc$24'.
+Found and cleaned up 1 empty switch in `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+Removing empty process `gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+Cleaned up 8 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+<suppressed ~14 debug messages>
+Optimizing module gold.
+<suppressed ~12 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 58 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Computing hashes of 48 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\gold'.
+Computing hashes of 19 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Computing hashes of 14 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+<suppressed ~15 debug messages>
+Removed a total of 15 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$87.
+    dead port 1/2 on $mux $procmux$81.
+    dead port 1/2 on $mux $procmux$78.
+    dead port 1/2 on $mux $procmux$72.
+    dead port 1/2 on $mux $procmux$69.
+    dead port 1/2 on $mux $procmux$66.
+    dead port 1/2 on $mux $procmux$57.
+    dead port 1/2 on $mux $procmux$45.
+    dead port 2/2 on $mux $procmux$45.
+    dead port 1/2 on $mux $procmux$42.
+    dead port 2/2 on $mux $procmux$42.
+    dead port 1/2 on $mux $procmux$39.
+    dead port 2/2 on $mux $procmux$39.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 13 multiplexer ports.
+<suppressed ~26 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 38 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Finding identical cells in module `\gold'.
+Computing hashes of 14 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$102 ($adff) from module gate (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:116$add$37_Y, Q = \acc_out).
+Adding EN signal on $procdff$132 ($adff) from module gold (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:51$add$6_Y, Q = \acc_out).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+Removed 6 unused cells and 99 unused wires.
+<suppressed ~8 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 35 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Finding identical cells in module `\gold'.
+Computing hashes of 11 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+4.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter_mac" with gold cell "gold" and gate cell "gate".
+
+5.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \miter_mac
+
+6.2. Analyzing design hierarchy..
+Top module:  \miter_mac
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+7. Executing FLATTEN pass (flatten design).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 73 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 69 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 67 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 67 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 66 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 65 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 64 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+<suppressed ~2 debug messages>
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 62 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+Removed 2 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 60 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing ASYNC2SYNC pass.
+Replacing miter_mac.$flatten\gate.$procdff$117 ($adff): ARST=\in_rst_n, D=\in_x_in, Q=\gate.x_r
+Replacing miter_mac.$flatten\gate.$procdff$127 ($adff): ARST=\in_rst_n, D=\in_valid_in, Q=\gate.vld_r
+Replacing miter_mac.$flatten\gate.$procdff$112 ($adff): ARST=\in_rst_n, D=\in_w_in, Q=\gate.w_r
+Replacing miter_mac.$flatten\gold.$auto$ff.cc:337:slice$159 ($adffe): ARST=\in_rst_n, D=$flatten\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:51$add$6_Y, Q=\gold.acc_out
+Replacing miter_mac.$flatten\gate.$procdff$107 ($adff): ARST=\in_rst_n, D=$flatten\gate.$0\valid_out[0:0], Q=\gate.valid_out
+Replacing miter_mac.$flatten\gate.$procdff$122 ($adff): ARST=\in_rst_n, D=\in_acc_in, Q=\gate.acc_r
+Replacing miter_mac.$flatten\gate.$auto$ff.cc:337:slice$158 ($adffe): ARST=\in_rst_n, D=$flatten\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_mac_int4.sv:116$add$37_Y, Q=\gate.acc_out
+
+10. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \in_rst_n = 1'0
+Final constraint equation: \in_rst_n = 1'0
+Imported 67 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 2:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 67 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 3:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 67 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 4:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 67 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 5:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 67 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Solving problem with 12963 variables and 35711 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 9b10094dfd, time: 0.07s, user: 0.08s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 86% 1x sat (0 sec), 3% 4x read_verilog (0 sec), ...
+
+
+--- Centered: Baseline vs Nikhilam ---
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv
+rename conventional_centered_baseline_mac_int4 gold
+read_verilog -sv /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv
+chparam -set CENTERED_MODE 1 nikhilam_mac_int4
+rename nikhilam_mac_int4 gate
+delete gate/zero_bypass_flag gate/unit_bypass_flag gate/active_mult_flag
+proc; opt
+miter -equiv -flatten -make_outputs -ignore_gold_x gold gate miter_mac
+hierarchy -top miter_mac
+flatten; opt
+async2sync
+sat -seq 5 -prove trigger 0 -set-at 1 in_rst_n 0 -set-at 2 in_rst_n 1 -set-at 3 in_rst_n 1 -set-at 4 in_rst_n 1 -set-at 5 in_rst_n 1 -verify miter_mac
+' --
+
+1. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\conventional_centered_baseline_mac_int4'.
+Successfully finished Verilog frontend.
+Renaming module \conventional_centered_baseline_mac_int4 to \gold.
+
+2. Executing Verilog-2005 frontend: /Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv
+Parsing SystemVerilog input from `/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv' to AST representation.
+Generating RTLIL representation for module `\nikhilam_mac_int4'.
+Successfully finished Verilog frontend.
+Parameter \CENTERED_MODE = 1
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\nikhilam_mac_int4'.
+Parameter \CENTERED_MODE = 1
+Generating RTLIL representation for module `$paramod\nikhilam_mac_int4\CENTERED_MODE=s32'00000000000000000000000000000001'.
+Renaming module \nikhilam_mac_int4 to \gate.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72 in module gate.
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$69 in module gate.
+Marked 4 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$62 in module gate.
+Marked 2 switch rules as full_case in process $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4 in module gold.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 2 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+Found async reset \rst_n in `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+     1/9: $0\active_mult_flag[0:0]
+     2/9: $0\unit_bypass_flag[0:0]
+     3/9: $0\zero_bypass_flag[0:0]
+     4/9: $0\valid_out[0:0]
+     5/9: $0\vld_r[0:0]
+     6/9: $0\acc_r[15:0]
+     7/9: $0\x_r[3:0]
+     8/9: $0\w_r[3:0]
+     9/9: $0\acc_out[15:0]
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$69'.
+     1/2: $2\final_product[9:0]
+     2/2: $1\final_product[9:0]
+Creating decoders for process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$62'.
+     1/4: $4\unit_residual[4:0]
+     2/4: $3\unit_residual[4:0]
+     3/4: $2\unit_residual[4:0]
+     4/4: $1\unit_residual[4:0]
+Creating decoders for process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+     1/6: $0\valid_out[0:0]
+     2/6: $0\vld_reg[0:0]
+     3/6: $0\acc_reg[15:0]
+     4/6: $0\x_reg[3:0]
+     5/6: $0\w_reg[3:0]
+     6/6: $0\acc_out[15:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\gate.\final_product' from process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$69'.
+No latch inferred for signal `\gate.\unit_residual' from process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$62'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gate.\acc_out' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+  created $adff cell `$procdff$139' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\valid_out' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+  created $adff cell `$procdff$144' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\w_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+  created $adff cell `$procdff$149' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\x_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+  created $adff cell `$procdff$154' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\acc_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+  created $adff cell `$procdff$159' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\vld_r' using process `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+  created $adff cell `$procdff$164' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_out' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$169' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\valid_out' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$174' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\w_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$179' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\x_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$184' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$189' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\vld_reg' using process `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+  created $adff cell `$procdff$194' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:105$proc$72'.
+Found and cleaned up 2 empty switches in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$69'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:94$proc$69'.
+Found and cleaned up 4 empty switches in `\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$62'.
+Removing empty process `gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:84$proc$62'.
+Found and cleaned up 1 empty switch in `\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+Removing empty process `gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:36$proc$4'.
+Cleaned up 8 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+<suppressed ~14 debug messages>
+Optimizing module gold.
+<suppressed ~12 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+<suppressed ~2 debug messages>
+Optimizing module gold.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 61 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Computing hashes of 51 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\gold'.
+Computing hashes of 19 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Computing hashes of 14 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+<suppressed ~15 debug messages>
+Removed a total of 15 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$124.
+    dead port 1/2 on $mux $procmux$118.
+    dead port 1/2 on $mux $procmux$115.
+    dead port 1/2 on $mux $procmux$109.
+    dead port 1/2 on $mux $procmux$106.
+    dead port 1/2 on $mux $procmux$103.
+    dead port 1/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$82.
+    dead port 2/2 on $mux $procmux$82.
+    dead port 1/2 on $mux $procmux$79.
+    dead port 2/2 on $mux $procmux$79.
+    dead port 1/2 on $mux $procmux$76.
+    dead port 2/2 on $mux $procmux$76.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 13 multiplexer ports.
+<suppressed ~27 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 41 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Finding identical cells in module `\gold'.
+Computing hashes of 14 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$139 ($adff) from module gate (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:123$add$74_Y, Q = \acc_out).
+Adding EN signal on $procdff$169 ($adff) from module gold (D = $/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:51$add$6_Y, Q = \acc_out).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+Removed 7 unused cells and 103 unused wires.
+<suppressed ~12 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Computing hashes of 35 cells of `\gate'.
+Finding duplicate cells in `\gate'.
+Finding identical cells in module `\gold'.
+Computing hashes of 11 cells of `\gold'.
+Finding duplicate cells in `\gold'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter_mac" with gold cell "gold" and gate cell "gate".
+
+6.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+6.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \miter_mac
+
+7.2. Analyzing design hierarchy..
+Top module:  \miter_mac
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+8. Executing FLATTEN pass (flatten design).
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 73 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 69 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 69 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 68 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 67 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Computing hashes of 66 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+<suppressed ~2 debug messages>
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 64 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Removed a total of 0 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+Removed 2 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_mac.
+Performed a total of 0 changes.
+
+9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_mac'.
+Computing hashes of 62 cells of `\miter_mac'.
+Finding duplicate cells in `\miter_mac'.
+Removed a total of 0 cells.
+
+9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_mac..
+
+9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_mac.
+
+9.23. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing ASYNC2SYNC pass.
+Replacing miter_mac.$flatten\gate.$procdff$159 ($adff): ARST=\in_rst_n, D=\in_acc_in, Q=\gate.acc_r
+Replacing miter_mac.$flatten\gate.$procdff$154 ($adff): ARST=\in_rst_n, D=\in_x_in, Q=\gate.x_r
+Replacing miter_mac.$flatten\gate.$procdff$164 ($adff): ARST=\in_rst_n, D=\in_valid_in, Q=\gate.vld_r
+Replacing miter_mac.$flatten\gate.$auto$ff.cc:337:slice$195 ($adffe): ARST=\in_rst_n, D=$flatten\gate.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/nikhilam_mac_int4.sv:123$add$74_Y, Q=\gate.acc_out
+Replacing miter_mac.$flatten\gold.$auto$ff.cc:337:slice$196 ($adffe): ARST=\in_rst_n, D=$flatten\gold.$/Users/karthiksrinivasan/Documents/GitHub/adaptive-nikhilam-llm/hardware/rtl/conventional_centered_baseline_mac_int4.sv:51$add$6_Y, Q=\gold.acc_out
+Replacing miter_mac.$flatten\gate.$procdff$149 ($adff): ARST=\in_rst_n, D=\in_w_in, Q=\gate.w_r
+Replacing miter_mac.$flatten\gate.$procdff$144 ($adff): ARST=\in_rst_n, D=$flatten\gate.$0\valid_out[0:0], Q=\gate.valid_out
+
+11. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \in_rst_n = 1'0
+Final constraint equation: \in_rst_n = 1'0
+Imported 69 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 2:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 69 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 3:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 69 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 4:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 69 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 5:
+Import set-constraint for this timestep: \in_rst_n = 1'1
+Final constraint equation: \in_rst_n = 1'1
+Imported 69 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Solving problem with 14568 variables and 40376 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: e707b9cbbc, time: 0.09s, user: 0.09s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 88% 1x sat (0 sec), 3% 4x read_verilog (0 sec), ...
+
