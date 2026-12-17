@@ -2,7 +2,7 @@
 
 **Karthik Srinivasan**  
 *Independent Researcher*  
-`https://github.com/ksriniv2/adaptive-nikhilam-llm`
+`karthik.srinivasan02@gmail.com` · `https://github.com/ksriniv2/adaptive-nikhilam-llm`
 
 ---
 
