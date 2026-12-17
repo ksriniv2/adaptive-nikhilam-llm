@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Adaptive Nikhilam Base-Deviation Multipliers in Quantized LLMs: High Centroid-Bypass Eligibility vs. Post-Synthesis 7nm Energy Trade-Offs"
+message: "If you use this software, RTL, formal proofs, or manuscript, please cite this repository."
+type: software
+authors:
+  - given-names: Karthik
+    family-names: Srinivasan
+    email: karthik.srinivasan02@gmail.com
+repository-code: "https://github.com/ksriniv2/adaptive-nikhilam-llm"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-17
+keywords:
+  - quantized-llm
+  - int4
+  - nikhilam
+  - multiplier-bypass
+  - asap7
+  - yosys
+  - formal-verification

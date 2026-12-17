@@ -7,7 +7,7 @@ Standalone codebase, SystemVerilog RTL, formal Z3/Yosys SAT equivalence proofs, 
 
 ## Repository Structure
 
-- `paper/` — Full manuscript ([`ADAPTIVE_NIKHILAM_QUANTIZED_LLM_PAPER.md`](paper/ADAPTIVE_NIKHILAM_QUANTIZED_LLM_PAPER.md)), generated PDF, and Chrome+KaTeX build script (`build_pdf.py`).
+- `paper/` — Full manuscript ([`ADAPTIVE_NIKHILAM_QUANTIZED_LLM_PAPER.md`](paper/ADAPTIVE_NIKHILAM_QUANTIZED_LLM_PAPER.md)), compiled PDF, self-contained arXiv LaTeX source (`ADAPTIVE_NIKHILAM_QUANTIZED_LLM_PAPER.tex`), and build scripts (`build_pdf.py`, `build_tex.py`).
 - `vedicplus/` — Self-contained pure-Python fixed-base ($B_0 = 2^k$) Nikhilam, Urdhva-Tiryagbhyam, Sankalana, Bhavana, and Lopana-Sthapana kernels (no external `vedicmaths` package dependency).
 - `benchmarks/` — LLaMA-3.2-1B & Qwen2.5-0.5B contextual decode bypass profilers and pilot perplexity/Hadamard sensitivity benchmark (`run_quantization_quality_and_bypass.py`).
 - `tests/` — Standalone unit and end-to-end equivalence test suite (`37/37` tests, including 16-layer LLaMA-3.2-1B bit-exact logit check).
